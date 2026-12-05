@@ -6,8 +6,12 @@ import { useTranslations } from "next-intl";
 import { Menu, X } from "lucide-react";
 import { smoothScrollTo } from "@/lib/utils";
 import { motion } from "motion/react";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
-import { LanguageSwitcher } from "@/components/ui/language-switcher";
+// Os seletores de tema e idioma continuam existindo, apenas foram removidos da
+// tela: o site abre sempre no tema claro e em português. Para reativar,
+// descomente estes imports e os dois blocos marcados abaixo, e reverta o
+// forcedTheme em app/[locale]/layout.tsx e o localeDetection em i18n/routing.ts.
+// import { ThemeToggle } from "@/components/ui/theme-toggle";
+// import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { Button } from "@/components/ui/button";
 
 const Navbar = () => {
@@ -155,8 +159,10 @@ const Navbar = () => {
               );
             })}
             <span className="h-4 w-px bg-border" />
+            {/* Seletores de idioma e tema ocultos (ver nota no topo do arquivo).
             <LanguageSwitcher />
             <ThemeToggle />
+            */}
             <Button
               asChild
               size="sm"
@@ -239,8 +245,10 @@ const Navbar = () => {
                 );
               })}
               <div className="border-t border-border mt-2 pt-3 flex items-center gap-2">
+                {/* Seletores de idioma e tema ocultos (ver nota no topo do arquivo).
                 <LanguageSwitcher />
                 <ThemeToggle />
+                */}
                 <Button
                   asChild
                   size="sm"

@@ -136,8 +136,11 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <ThemeProvider
             attribute="class"
-            defaultTheme="system"
-            enableSystem
+            // O seletor de tema está oculto: o site abre sempre no tema claro,
+            // mesmo para quem já tinha escolhido o escuro. Para reativar,
+            // remova forcedTheme e volte defaultTheme="system" + enableSystem.
+            defaultTheme="light"
+            forcedTheme="light"
             disableTransitionOnChange
           >
             <StructuredData />
