@@ -7,8 +7,9 @@ const handleI18nRouting = createMiddleware(routing);
 export default function proxy(request: NextRequest) {
   const response = handleI18nRouting(request);
 
-  // next-intl issues a 307 for unprefixed legacy URLs; use 308 (permanent)
-  // instead so search engines consolidate link equity onto the /pt/... URLs.
+  // URLs carry no locale prefix. next-intl issues a 307 for the legacy
+  // /pt/... and /en/... URLs; use 308 (permanent) instead so search engines
+  // consolidate link equity onto the unprefixed URLs.
   const location = response.headers.get("location");
   if (response.status >= 300 && response.status < 400 && location) {
     const permanentRedirect = NextResponse.redirect(location, 308);

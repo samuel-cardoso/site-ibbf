@@ -9,7 +9,7 @@ export default function GlobalNotFound() {
           <p className="text-lg mb-8">
             Página não encontrada. / Page not found.
           </p>
-          <a href="/pt" className="underline text-primary">
+          <a href="/" className="underline text-primary">
             Voltar para o início / Back to home
           </a>
         </div>

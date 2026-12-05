@@ -1,5 +1,4 @@
 import { MetadataRoute } from "next";
-import { routing } from "@/i18n/routing";
 
 const pages: { path: string; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]; priority: number }[] = [
   { path: "", changeFrequency: "weekly", priority: 1 },
@@ -12,17 +11,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   const lastModified = new Date();
 
-  return routing.locales.flatMap((locale) =>
-    pages.map(({ path, changeFrequency, priority }) => ({
-      url: `${baseUrl}/${locale}${path}`,
-      lastModified,
-      changeFrequency,
-      priority,
-      alternates: {
-        languages: Object.fromEntries(
-          routing.locales.map((l) => [l, `${baseUrl}/${l}${path}`])
-        ),
-      },
-    }))
-  );
+  return pages.map(({ path, changeFrequency, priority }) => ({
+    url: `${baseUrl}${path}`,
+    lastModified,
+    changeFrequency,
+    priority,
+  }));
 }

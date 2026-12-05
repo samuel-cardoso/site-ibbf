@@ -16,10 +16,11 @@ export async function generateMetadata({
     title: t("title"),
     description: t("description"),
     keywords: t.raw("keywords"),
+    alternates: { canonical: "/agenda" },
     openGraph: {
       title: fullTitle,
       description: t("description"),
-      url: `/${locale}/agenda`,
+      url: "/agenda",
     },
     twitter: {
       card: "summary",

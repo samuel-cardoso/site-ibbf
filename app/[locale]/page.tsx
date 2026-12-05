@@ -25,10 +25,11 @@ export async function generateMetadata({
     title: SITE_NAME,
     description: t("description"),
     keywords: t.raw("keywords"),
+    alternates: { canonical: "/" },
     openGraph: {
       title: SITE_NAME,
       description: t("description"),
-      url: `/${locale}`,
+      url: "/",
     },
   };
 }

@@ -68,17 +68,10 @@ export async function generateMetadata({
       telephone: false,
     },
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-    alternates: {
-      canonical: `/${locale}`,
-      languages: {
-        pt: "/pt",
-        en: "/en",
-      },
-    },
     openGraph: {
       type: "website",
       locale: locale === "en" ? "en_US" : "pt_BR",
-      url: `/${locale}`,
+      url: "/",
       siteName: SITE_NAME,
       title: SITE_NAME,
       description: t("description"),
